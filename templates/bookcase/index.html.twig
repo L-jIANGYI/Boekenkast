@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Digitale Boekenkast
+{% endblock %}
+
+{% block body %}
+	<div id="alertBox" class="alert position-fixed start-50 translate-middle z-3 fade" style="top: 10%; display: none;" role="alert"></div>
+
+	<header>
+		<nav class="navbar navbar-expand-lg bg-body-tertiary">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="#">Boekenkast</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+						<li class="nav-item">
+							<a class="nav-link active" aria-current="page" href="#">Home</a>
+						</li>
+					</ul>
+
+					{# Modal button #}
+					<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookModal">
+						Favoriete boeken toevoegen
+					</button>
+
+					{# Modal #}
+					<div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+						<div class="modal-dialog">
+							<div class="modal-content">
+
+								<div class="modal-header">
+									<h1 class="modal-title fs-5" id="bookModalLabel">Toevoegen</h1>
+									<button type="button" class="btn-close cancel-btn" data-bs-dismiss="modal" aria-label="Close"></button>
+								</div>
+
+								{# Modal content #}
+								<div class="modal-body">
+									<form id="bookForm" class="row g-3">
+										<div class="mb-3 col-md-6">
+											<label for="title" class="form-label">Title:</label>
+											<input type="text" class="form-control" id="title" aria-describedby="title">
+										</div>
+
+										<div class="mb-3 col-md-6">
+											<label for="author" class="form-label">Auteur:</label>
+											<input type="text" class="form-control" id="author" aria-describedby="author">
+										</div>
+
+										<div class="mb-3 col-md-4">
+											<label for="targetGroup" class="form-label">Doelgroep:</label>
+											<input type="text" class="form-control" id="targetGroup" aria-describedby="targetGroup">
+										</div>
+
+										<div class="mb-3 col-md-2">
+											<label for="language" class="form-label">Taal:</label>
+											<input type="text" class="form-control" id="language" aria-describedby="language">
+										</div>
+
+										<div class="mb-3 col-md-2">
+											<label for="year" class="form-label">Jaar:</label>
+											<input type="number" class="form-control" id="year" aria-describedby="year">
+										</div>
+
+										<div class="mb-3 col-md-4">
+											<label for="category" class="form-label">Categorie:</label>
+											<input type="text" class="form-control" id="category" aria-describedby="category">
+										</div>
+									</form>
+								</div>
+
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary cancel-btn" data-bs-dismiss="modal">Annuleren</button>
+									<button type="button" id="submitButton" class="btn btn-primary">Bevestigen</button>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<section class="mt-5">
+		<div class="container">
+			<h1>Mijn boekenkast 📚</h1>
+
+			<table class="table table-striped table-hover mt-4 mb-5">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Title</th>
+						<th scope="col">Auteur</th>
+						<th scope="col">Doelgroep</th>
+						<th scope="col">Jaar</th>
+						<th scope="col">Categorie</th>
+						<th scope="col">Verwijderen</th>
+					</tr>
+				</thead>
+				<tbody id="bookcase"></tbody>
+			</table>
+
+			<div id="empty" class="d-flex justify-content-center align-items-center gap-3" style="visibility: hidden;">
+				<h4>Er bestaat nog geen boek in de kast :(</h4>
+				<i class="bi bi-journal-x fs-3"></i>
+			</div>
+		</div>
+	</section>
+{% endblock %}
